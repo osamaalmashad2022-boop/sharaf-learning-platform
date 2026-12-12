@@ -2,9 +2,9 @@
 
 import { useSyncExternalStore } from "react";
 import {
+  parseCompletedUnitKeys,
   PROGRESS_EVENT,
   PROGRESS_STORAGE_KEY,
-  readCompletedUnitKeys,
 } from "./progress";
 
 const EMPTY: readonly string[] = [];
@@ -23,7 +23,7 @@ function getSnapshot(): readonly string[] {
 
   if (raw !== cachedRaw) {
     cachedRaw = raw;
-    cachedSnapshot = readCompletedUnitKeys();
+    cachedSnapshot = parseCompletedUnitKeys(raw);
   }
 
   return cachedSnapshot;
