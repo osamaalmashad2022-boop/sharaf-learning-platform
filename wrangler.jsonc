@@ -1,12 +1,12 @@
 {
   // يسمح لـ Cloudflare Workers Builds ببناء الموقع الثابت ونشره تلقائيًا.
   "name": "sharaf",
-  "compatibility_date": "2026-12-13",
+  "compatibility_date": "2026-12-12",
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
   },
   "build": {
-    "command": "npm ci && npm run build"
+    "command": "npm ci --include=dev && npm run build"
   }
 }
